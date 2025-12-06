@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Questionnaire Santé Chiropratique</title>
+<style>
+body { font-family: Arial, sans-serif; background: #f5f5f5; padding: 20px; }
+h1 { text-align: center; color: #2c3e50; }
+h2 { color: #34495e; margin-top: 30px; }
+.section { background: #fff; padding: 15px; border-radius: 8px; margin-bottom: 20px; box-shadow: 0 2px 5px rgba(0,0,0,0.1);}
+label { display: block; margin-top: 10px; }
+select, input[type=number] { width: 100%; padding: 5px; margin-top: 5px; }
+button { margin-top: 20px; padding: 10px 20px; font-size: 16px; cursor: pointer; border: none; background: #2980b9; color: white; border-radius: 5px; }
+button:hover { background: #3498db; }
+canvas { margin-top: 20px; }
+.result { margin-top: 20px; padding: 15px; border-radius: 8px; font-weight: bold; }
+</style>
+</head>
+<body>
+
+<h1>Questionnaire Santé Globale</h1>
+
+<div class="section">
+<h2>Informations personnelles</h2>
+<label>Âge :</label>
+<input type="number" id="age" min="0" max="120">
+<label>Nombre d'opérations importantes :</label>
+<input type="number" id="operations" min="0">
+<label>Nombre de fractures importantes :</label>
+<input type="number" id="fractures" min="0">
+</div>
+
+<form id="questionnaire">
+
+<!-- Digestif -->
+<div class="section">
+<h2>Digestif</h2>
+<label>Problèmes digestifs :</label>
+<select name="digestif1"><option value="0">A. Rare / Jamais</option><option value="1">B. Occasionnel</option><option value="2">C. Fréquent</option></select>
+<label>Pertes d'appétit :</label>
+<select name="digestif2"><option value="0">A. Rare / Jamais</option><option value="1">B. Occasionnel</option><option value="2">C. Fréquent</option></select>
+</div>
+
+<!-- Sommeil -->
+<div class="section">
+<h2>Sommeil</h2>
+<label>Cauchemars :</label>
+<select name="sommeil1"><option value="0">A. Rare / Jamais</option><option value="1">B. Occasionnel</option><option value="2">C. Fréquent</option></select>
+<label>Réveils nocturnes :</label>
+<select name="sommeil2"><option value="0">A. Rare / Jamais</option><option value="1">B. Occasionnel</option><option value="2">C. Fréquent</option></select>
+<label>Fatigue au réveil :</label>
+<select name="sommeil3"><option value="0">A. Rare / Jamais</option><option value="1">B. Occasionnel</option><option value="2">C. Fréquent</option></select>
+</div>
+
+<!-- Stress / émotionnel -->
+<div class="section">
+<h2>Stress et émotions</h2>
+<label>Stress quotidien :</label>
+<select name="stress1"><option value="0">A. Rare / Jamais</option><option value="1">B. Occasionnel</option><option value="2">C. Fréquent</option></select>
+<label>Changements d'humeur inexpliqués :</label>
+<select name="stress2"><option value="0">A. Rare / Jamais</option><option value="1">B. Occasionnel</option><option value="2">C. Fréquent</option></select>
+<label>Coups de blues :</label>
+<select name="stress3"><option value="0">A. Rare / Jamais</option><option value="1">B. Occasionnel</option><option value="2">C. Fréquent</option></select>
+</div>
+
+<!-- Reproductif -->
+<div class="section">
+<h2>Reproductif</h2>
+<label>Règles très douloureuses et invalidantes :</label>
+<select name="repro1"><option value="0">A. Rare / Jamais</option><option value="1">B. Occasionnel</option><option value="2">C. Fréquent</option></select>
+</div>
+
+<!-- Cardiaque / vertiges -->
+<div class="section">
+<h2>Cardiaque / Vertiges</h2>
+<label>Tachycardie (cœur qui s'emballe sans explication) :</label>
+<select name="cardio1"><option value="0">A. Rare / Jamais</option><option value="1">B. Occasionnel</option><option value="2">C. Fréquent</option></select>
+<label>Vertiges :</label>
+<select name="cardio2"><option value="0">A. Rare / Jamais</option><option value="1">B. Occasionnel</option><option value="2">C. Fréquent</option></select>
+</div>
+
+<!-- Musculosquelettique -->
+<div class="section">
+<h2>Musculosquelettique</h2>
+<label>Douleurs dos/cou/articulations :</label>
+<select name="musculo1"><option value="0">A. Rare / Jamais</option><option value="1">B. Occasionnel</option><option value="2">C. Fréquent</option></select>
+<label>Raideurs ou limitations de mouvement :</label>
+<select name="musculo2"><option value="0">A. Rare / Jamais</option><option value="1">B. Occasionnel</option><option value="2">C. Fréquent</option></select>
+<label>Spasmes ou tensions musculaires :</label>
+<select name="musculo3"><option value="0">A. Rare / Jamais</option><option value="1">B. Occasionnel</option><option value="2">C. Fréquent</option></select>
+</div>
+
+<!-- Système nerveux -->
+<div class="section">
+<h2>Système nerveux</h2>
+<label>Engourdissements ou picotements :</label>
+<select name="nerveux1"><option value="0">A. Rare / Jamais</option><option value="1">B. Occasionnel</option><option value="2">C. Fréquent</option></select>
+<label>Difficultés de concentration :</label>
+<select name="nerveux2"><option value="0">A. Rare / Jamais</option><option value="1">B. Occasionnel</option><option value="2">C. Fréquent</option></select>
+<label>Irritabilité ou anxiété :</label>
+<select name="nerveux3"><option value="0">A. Rare / Jamais</option><option value="1">B. Occasionnel</option><option value="2">C. Fréquent</option></select>
+</div>
+
+<button type="button" onclick="calculerScore()">Voir mes résultats</button>
+</form>
+
+<canvas id="chart" width="600" height="400"></canvas>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script>
+function calculerScore() {
+    const age = parseInt(document.getElementById('age').value) || 0;
+    const operations = parseInt(document.getElementById('operations').value) || 0;
+    const fractures = parseInt(document.getElementById('fractures').value) || 0;
+
+    const form = document.getElementById('questionnaire');
+
+    const scores = {
+        digestif: parseInt(form.digestif1.value)+parseInt(form.digestif2.value),
+        sommeil: parseInt(form.sommeil1.value)+parseInt(form.sommeil2.value)+parseInt(form.sommeil3.value),
+        stress: parseInt(form.stress1.value)+parseInt(form.stress2.value)+parseInt(form.stress3.value),
+        reproductif: parseInt(form.repro1.value),
+        cardio: parseInt(form.cardio1.value)+parseInt(form.cardio2.value),
+        musculo: parseInt(form.musculo1.value)+parseInt(form.musculo2.value)+parseInt(form.musculo3.value),
+        nerveux: parseInt(form.nerveux1.value)+parseInt(form.nerveux2.value)+parseInt(form.nerveux3.value)
+    };
+
+    // Pondération âge / opérations / fractures
+    if(age>=40 && age<60) scores.digestif += 1;
+    if(age>=60) scores.digestif += 2;
+    scores.digestif += operations;
+    scores.musculo += fractures;
+
+    const labels = ['Digestif','Sommeil','Stress / Émotions','Reproductif','Cardiaque / Vertiges','Musculosquelettique','Système nerveux'];
+    const data = [scores.digestif,scores.sommeil,scores.stress,scores.reproductif,scores.cardio,scores.musculo,scores.nerveux];
+    const colors = data.map(v=>{
+        if(v<=2) return 'green';
+        if(v<=5) return 'orange';
+        return 'red';
+    });
+
+    const ctx = document.getElementById('chart').getContext('2d');
+    if(window.myChart) window.myChart.destroy();
+    window.myChart = new Chart(ctx,{
+        type: 'bar',
+        data:{
+            labels: labels,
+            datasets:[{
+                label:'Nombre de réponses problématiques par thème',
+                data:data,
+                backgroundColor: colors
+            }]
+        },
+        options:{
+            scales:{ y:{ beginAtZero:true } }
+        }
+    });
+}
+</script>
+
+</body>
+</html>
